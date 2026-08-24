@@ -25,11 +25,11 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ARMS — acessórios de arma e tiro",
+    default: "ARMS — Kydex sob encomenda",
     template: "%s · ARMS",
   },
   description:
-    "Coldres, cintos, calças e meias táticas montados como sistema. Compatível com a sua pistola — EDC, stand, duty e IPSC.",
+    "Marketplace de artesãos de coldre e cinto. Encomenda moldada na sua pistola. Sem estoque, sem arma, sem munição.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

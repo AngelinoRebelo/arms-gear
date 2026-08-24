@@ -3,13 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { brl, getProduct } from "@/lib/catalog";
+import { brl, getProduct, maxLeadDays } from "@/lib/catalog";
 
 export default function CheckoutPage() {
   const { lines, total, clear } = useCart();
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const leadDays = maxLeadDays(lines.map((l) => l.slug));
 
   if (lines.length === 0) {
     return (
@@ -24,8 +25,9 @@ export default function CheckoutPage() {
     <div className="mx-auto max-w-xl px-4 py-12">
       <h1 className="font-display text-4xl text-bone">Checkout PIX</h1>
       <p className="mt-2 text-mist">
-        Total {brl(total)}. Você recebe o QR e o código copia-e-cola na
-        confirmação.
+        Total {brl(total)}. O artesão só entra na prensa depois do PIX —
+        prazo de {leadDays} dias úteis a partir da confirmação. Sem estoque
+        parado na ARMS.
       </p>
       <form
         className="mt-8 space-y-4"

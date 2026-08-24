@@ -21,7 +21,7 @@ export function AddToCart({ product }: { product: Product }) {
         >
           {product.variants.map((v) => (
             <option key={v.id} value={v.id}>
-              {v.label} · {v.stock} un.
+              {v.label}
             </option>
           ))}
         </select>
@@ -36,7 +36,7 @@ export function AddToCart({ product }: { product: Product }) {
         }}
         className="w-full bg-brass px-4 py-3 text-xs font-semibold uppercase tracking-widest text-bg hover:bg-brass/90 disabled:opacity-40"
       >
-        {added ? "Adicionado ao carrinho" : "Adicionar ao carrinho"}
+        {added ? "Encomenda no carrinho" : "Encomendar"}
       </button>
     </div>
   );

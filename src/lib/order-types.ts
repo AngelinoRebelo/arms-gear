@@ -5,6 +5,8 @@ export type OrderItem = {
   variantLabel: string;
   qty: number;
   price: number;
+  artisan: string;
+  leadDays: number;
 };
 
 export type Order = {
@@ -22,5 +24,6 @@ export type Order = {
   };
   items: OrderItem[];
   total: number;
+  leadDays: number;
   pixPayload: string;
 };

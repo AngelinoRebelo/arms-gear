@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { brands } from "@/data/brands";
+import { artisans } from "@/data/artisans";
 import { firearms } from "@/data/firearms";
-import { CATEGORY_LABEL, MISSION_LABEL } from "@/data/products";
+import { CATEGORY_LABEL, MISSION_LABEL, products } from "@/data/products";
 import { missions } from "@/data/kits";
 
-const CATEGORIES = Object.keys(CATEGORY_LABEL) as Array<
-  keyof typeof CATEGORY_LABEL
->;
+const CATEGORIES = (
+  Object.keys(CATEGORY_LABEL) as Array<keyof typeof CATEGORY_LABEL>
+).filter((c) => products.some((p) => p.category === c));
 
 export function CatalogFilters({
   category,
@@ -64,12 +64,12 @@ export function CatalogFilters({
         className={selectClass}
         value={brand ?? ""}
         onChange={(e) => push({ brand: e.target.value || undefined })}
-        aria-label="Marca"
+        aria-label="Artesão"
       >
-        <option value="">Todas as marcas</option>
-        {brands.map((b) => (
-          <option key={b.slug} value={b.slug}>
-            {b.name}
+        <option value="">Todas as bancadas</option>
+        {artisans.map((a) => (
+          <option key={a.slug} value={a.slug}>
+            {a.name}
           </option>
         ))}
       </select>

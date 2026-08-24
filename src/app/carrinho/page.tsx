@@ -44,7 +44,9 @@ export default function CarrinhoPage() {
                       >
                         {product.name}
                       </Link>
-                      <p className="text-xs text-mute">{variant?.label}</p>
+                      <p className="text-xs text-mute">
+                        {variant?.label} · {product.leadDays} dias úteis
+                      </p>
                     </div>
                     <div className="flex items-center gap-3">
                       <label className="text-xs uppercase tracking-widest text-mute">

@@ -38,9 +38,9 @@ export function PixPanel({ order }: { order: Order }) {
         </button>
         <p className="mt-6 font-mono text-2xl text-brass">{brl(order.total)}</p>
         <p className="mt-2 text-sm text-mist">
-          Escaneie o QR no app do banco ou cole o código. Este ambiente de
-          teste gera BR Code real; a chave PIX é de demonstração até o
-          cadastro comercial.
+          Produção começa depois do PIX. O artesão envia direto para o seu
+          endereço — a ARMS não segura estoque. Chave PIX de demonstração até
+          o cadastro comercial.
         </p>
       </div>
     </div>

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
+import { getArtisan } from "@/data/artisans";
+import { getProduct } from "@/lib/catalog";
 import { newOrderId, saveOrder, type OrderItem } from "@/lib/orders";
 import { PIX_CITY, PIX_KEY, PIX_MERCHANT, buildPixPayload } from "@/lib/pix";
-import { getProduct } from "@/lib/catalog";
 
 export async function POST(req: Request) {
   const body = (await req.json()) as {
     customer?: Record<string, string>;
-    items?: OrderItem[];
+    items?: { slug: string; variantId: string; qty: number }[];
   };
   const customer = body.customer;
   const items = body.items ?? [];
@@ -24,17 +25,21 @@ export async function POST(req: Request) {
     if (!variant) {
       return NextResponse.json({ error: "Variante inválida." }, { status: 400 });
     }
+    const artisan = getArtisan(product.artisan);
     priced.push({
       slug: product.slug,
       name: product.name,
       variantId: variant.id,
       variantLabel: variant.label,
-      qty: Math.max(1, Math.min(item.qty, variant.stock)),
+      qty: Math.max(1, Math.min(9, item.qty || 1)),
       price: product.price,
+      artisan: product.artisan,
+      leadDays: artisan?.leadDays ?? product.leadDays,
     });
   }
 
   const total = priced.reduce((s, i) => s + i.price * i.qty, 0);
+  const leadDays = priced.reduce((m, i) => Math.max(m, i.leadDays), 0);
   const id = newOrderId();
   const pixPayload = buildPixPayload({
     key: PIX_KEY,
@@ -59,6 +64,7 @@ export async function POST(req: Request) {
     },
     items: priced,
     total,
+    leadDays,
     pixPayload,
   });
 

@@ -8,32 +8,30 @@ export default function LegalPage() {
       <h1 className="font-display text-4xl text-bone">Termos e aviso legal</h1>
       <div className="mt-8 space-y-5 text-sm leading-relaxed text-mist">
         <p>
-          A ARMS comercializa acessórios de tiro e vestuário tático: coldres,
-          cintos, calças, meias e itens correlatos. Não vendemos armas de fogo,
-          munição, pólvora ou qualquer produto controlado pelo Exército que
-          exija CR para circulação neste canal.
+          A ARMS opera marketplace de acessórios de tiro feitos sob encomenda
+          (coldres, cintos e afins). Não vendemos arma, munição nem produto
+          controlado pelo Exército neste canal.
         </p>
         <p>
-          O porte e o uso de arma de fogo no Brasil seguem a legislação
-          vigente e as normas da Polícia Federal e do Exército. A loja não
-          instrui atividade ilegal. Compatibilidade de coldre é informativa —
-          confirme o modelo da pistola antes do saque em contexto real.
+          Cada peça é produzida pelo artesão após o PIX. Prazo conta em dias
+          úteis a partir da confirmação. Kydex moldado sob demanda não tem
+          arrependimento depois que a prensa começa — o CDC reserva essa
+          exceção para bem personalizado.
         </p>
         <p>
-          Marcas citadas (Invictus, Bélica, Safariland, 5.11, Vedder, Kore e
-          demais) são de seus respectivos titulares. O catálogo desta versão é
-          uma vitrine curada para operação e teste; distribuição oficial
-          depende de contrato com cada fabricante ou atacadista.
+          A ARMS cobra comissão de curadoria já inclusa no preço ao cliente.
+          O artesão é o fabricante; a ARMS intermedia pedido e pagamento.
+          Nomes de oficinas neste catálogo são vitrine do modelo — parcerias
+          reais entram por candidatura.
         </p>
         <p>
-          Pedidos geram cobrança PIX (BR Code). Em ambiente de teste a chave
-          pode ser demonstrativa. Trocas de vestuário seguem o CDC. Coldres
-          moldados sob demanda não têm arrependimento após a produção.
+          Compatibilidade de coldre é informativa. Confirme o modelo da pistola
+          antes do uso. Porte segue a lei brasileira; a loja não instrui ato
+          ilegal.
         </p>
         <p>
-          Dados do checkout (nome, e-mail, endereço) servem para faturar e
-          entregar o pedido. Não vendemos lista. PIX e dados bancários nunca
-          pedimos por WhatsApp fora do domínio da loja.
+          PIX em ambiente de teste pode usar chave demonstrativa. Dados do
+          checkout servem para produzir e enviar. Não vendemos lista.
         </p>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { firearms } from "@/data/firearms";
 import { findRecipe, missions } from "@/data/kits";
 import type { Mission } from "@/data/types";
 import { useCart } from "@/lib/cart";
-import { brl, getProduct } from "@/lib/catalog";
+import { brl, getProduct, maxLeadDays } from "@/lib/catalog";
 
 function LoadoutInner() {
   const sp = useSearchParams();
@@ -33,6 +33,7 @@ function LoadoutInner() {
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   const total = items.reduce((s, i) => s + i.product.price, 0);
+  const leadDays = maxLeadDays(items.map((i) => i.product.slug));
   const gun = firearms.find((f) => f.id === firearmId);
   const exact = recipe?.firearmId === firearmId;
 
@@ -43,8 +44,8 @@ function LoadoutInner() {
         Montar loadout
       </h1>
       <p className="mt-3 max-w-2xl text-mist">
-        Escolha a pistola e o uso. A ARMS devolve um sistema compatível — não
-        uma lista de desejos.
+        Escolha a pistola e o uso. A ARMS devolve o kit da bancada certa —
+        Kydex e cinto sob encomenda, sem estoque nosso.
       </p>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -107,7 +108,7 @@ function LoadoutInner() {
             <div className="text-right">
               <p className="font-mono text-2xl text-brass">{brl(total)}</p>
               <p className="text-xs uppercase tracking-widest text-mute">
-                kit completo
+                kit sob encomenda · {leadDays} dias
               </p>
             </div>
           </div>

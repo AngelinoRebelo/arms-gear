@@ -5,7 +5,7 @@ import { filterProducts } from "@/lib/catalog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Catálogo",
+  title: "Encomendas",
 };
 
 export default async function CatalogoPage({
@@ -14,25 +14,34 @@ export default async function CatalogoPage({
   const sp = await searchParams;
   const category = typeof sp.category === "string" ? sp.category : undefined;
   const brand = typeof sp.brand === "string" ? sp.brand : undefined;
+  const artisan = typeof sp.artisan === "string" ? sp.artisan : undefined;
   const firearm = typeof sp.firearm === "string" ? sp.firearm : undefined;
   const mission = typeof sp.mission === "string" ? sp.mission : undefined;
   const q = typeof sp.q === "string" ? sp.q : undefined;
-  const list = filterProducts({ category, brand, firearm, mission, q });
+  const list = filterProducts({
+    category,
+    brand,
+    artisan,
+    firearm,
+    mission,
+    q,
+  });
   const title = category
     ? CATEGORY_LABEL[category as keyof typeof CATEGORY_LABEL]
-    : "Catálogo";
+    : "Encomendas";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-xs uppercase tracking-widest text-brass">Loja</p>
+      <p className="text-xs uppercase tracking-widest text-brass">Sob encomenda</p>
       <h1 className="mt-2 font-display text-4xl text-bone">{title}</h1>
       <p className="mt-2 text-mist">
-        Filtre pela pistola. Coldre incompatível não aparece.
+        Sem estoque nosso. Filtre pela pistola — coldre incompatível não aparece.
+        Produção começa depois do PIX.
       </p>
       <div className="mt-8">
         <CatalogFilters
           category={category}
-          brand={brand}
+          brand={brand ?? artisan}
           firearm={firearm}
           mission={mission}
           q={q}

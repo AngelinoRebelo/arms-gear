@@ -34,8 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
-# pedidos locais
+# pedidos e candidaturas locais
 /data/orders.json
+/data/applications.json
 
 # vercel
 .vercel

@@ -19,9 +19,22 @@ export type Variant = {
   attributes: Record<string, string>;
 };
 
+export type Artisan = {
+  slug: string;
+  name: string;
+  city: string;
+  state: string;
+  specialty: string;
+  blurb: string;
+  instagram: string;
+  leadDays: number;
+  commissionPct: number;
+};
+
 export type Product = {
   slug: string;
   name: string;
+  artisan: string;
   brand: string;
   category: Category;
   price: number;
@@ -35,6 +48,7 @@ export type Product = {
   beltWidthMm?: number;
   featured?: boolean;
   origin: Origin;
+  leadDays: number;
   variants: Variant[];
 };
 

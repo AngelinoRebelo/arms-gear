@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
 const NAV = [
-  { href: "/catalogo", label: "Catálogo" },
+  { href: "/catalogo", label: "Encomendas" },
   { href: "/loadout", label: "Montar loadout" },
-  { href: "/marcas", label: "Marcas" },
-  { href: "/sobre", label: "Sobre" },
+  { href: "/artesaos", label: "Artesãos" },
+  { href: "/para-artesaos", label: "Bancada" },
 ];
 
 export function Header() {
@@ -23,7 +23,7 @@ export function Header() {
             ARMS
           </span>
           <span className="hidden text-[11px] uppercase tracking-[0.22em] text-mist sm:inline">
-            Gear
+            Ateliê
           </span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-mist md:flex">
